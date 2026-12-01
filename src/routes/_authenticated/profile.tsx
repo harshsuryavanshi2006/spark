@@ -30,13 +30,13 @@ import {
   Users,
   X,
   Youtube,
-  Zap,
 } from 'lucide-react';
 import { useQuery, useQueryClient, useSuspenseQuery } from '@tanstack/react-query';
 import { signOut } from 'firebase/auth';
 import { Button } from '@/components/ui/button';
 import { fieldClass } from '@/components/student-fields';
 import { EventThumbnail } from '@/components/event-thumbnail';
+import { SparkBrand } from '@/components/spark-brand';
 import { InterestsSection } from '@/components/profile/interests-section';
 import { MyEventsSection } from '@/components/profile/my-events-section';
 import { DigitalCalendarSection } from '@/components/profile/digital-calendar-section';
@@ -439,14 +439,10 @@ function ProfilePage() {
       {/* Main content */}
       <div className="flex-1 min-w-0">
         <header className="sticky top-0 z-40 bg-background/90 backdrop-blur border-b">
-          <div className="flex items-center justify-between px-6 h-16 gap-4">
-            <Link to="/" className="font-hand text-2xl text-secondary flex items-center gap-2 whitespace-nowrap">
-              <Zap className="size-5 text-primary fill-primary" />
-              Spark
-              <span className="hidden sm:inline text-sm font-sans text-muted-foreground">
-                More Than Just Classes
-              </span>
-              <Crown className="size-4 text-primary" />
+          <div className="flex items-center justify-between px-6 h-18 gap-4">
+            <Link to="/" className="flex items-center gap-2 whitespace-nowrap">
+              <SparkBrand size="sm" subtitle="More Than Just Classes" />
+              <Crown className="size-4 text-primary shrink-0" />
             </Link>
 
             <div className="hidden md:flex items-center gap-2 rounded-full border bg-card px-4 py-2 flex-1 max-w-md">
@@ -1113,9 +1109,8 @@ function ProfilePage() {
         <footer className="border-t">
           <div className="max-w-5xl mx-auto px-6 py-10 grid sm:grid-cols-3 gap-8">
             <div>
-              <p className="font-hand text-2xl flex items-center text-secondary">
-                <Zap className="size-5 text-primary fill-primary" />
-                Spark
+              <p className="flex items-center">
+                <SparkBrand size="sm" />
               </p>
               <p className="text-sm text-muted-foreground mt-2">
                 Discover. Participate. Grow.

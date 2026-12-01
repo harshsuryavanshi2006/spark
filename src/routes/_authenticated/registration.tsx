@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, Calendar, MapPin, User, Star, Smile } from 'luci
 import { Button } from '@/components/ui/button';
 import { StudentFields } from '@/components/student-fields';
 import { EventThumbnail } from '@/components/event-thumbnail';
+import { SparkBrand } from '@/components/spark-brand';
 import { defaultEventsCatalog, eventsQuery } from '@/lib/events-data';
 import { registrationSchema } from '@/lib/student-rules';
 import { registerStudentEvents, studentQuery } from '@/lib/student-query';
@@ -25,7 +26,7 @@ function RegistrationPage() {
  setBusy(true); try { await registerStudentEvents(parsed.data); await client.invalidateQueries({ queryKey: ['student'] }); await navigate({ to: '/profile' }); } catch(err) { setError(err instanceof Error ? err.message : 'Unable to register.'); } finally { setBusy(false); }
  }
  return <main className="max-w-3xl mx-auto px-5 py-8 font-sans">
- <div className="flex justify-between gap-4"><Link to="/profile" className="text-sm font-medium inline-flex gap-2 items-center"><ArrowLeft className="size-4" />Back to Profile</Link><p className="font-hand text-2xl rotate-[-8deg] text-secondary">Let’s Do This <Smile className="inline size-6 text-primary" /></p></div>
+ <div className="flex flex-wrap items-center justify-between gap-4"><div className="flex items-center gap-4"><Link to="/" className="inline-flex items-center"><SparkBrand size="sm" /></Link><Link to="/profile" className="text-sm font-medium inline-flex gap-1.5 items-center text-muted-foreground hover:text-secondary"><ArrowLeft className="size-4" />Back to Profile</Link></div><p className="font-hand text-2xl rotate-[-8deg] text-secondary">Let’s Do This <Smile className="inline size-6 text-primary" /></p></div>
  <h1 className="font-hand text-4xl sm:text-5xl text-secondary mt-5">Event Registration</h1><p className="mt-2 mb-7 text-muted-foreground">Fill in your details and be a part of something amazing!</p>
  <form onSubmit={submit} className="rounded-3xl border bg-card shadow-sm p-5 sm:p-8">
  {current && <div className="flex items-center gap-4 pb-6 border-b"><EventThumbnail image={current.image} className="size-24 sm:size-28 rounded-xl shrink-0" /><div className="min-w-0"><h2 className="text-xl font-semibold">{current.title}</h2><span className="text-xs rounded-full bg-accent/15 text-accent px-3 py-1 inline-block mt-2">{current.tag}</span><p className="text-xs sm:text-sm text-muted-foreground mt-3 flex gap-2"><Calendar className="size-4 shrink-0" />{current.date} · {current.time}</p><p className="text-sm text-muted-foreground mt-2 flex gap-2"><MapPin className="size-4 shrink-0" />{current.place}</p></div><Star className="size-8 text-primary ml-auto hidden sm:block" /></div>}

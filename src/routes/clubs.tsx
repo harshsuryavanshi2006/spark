@@ -26,6 +26,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { fieldClass } from '@/components/student-fields';
 import { useAccount } from '@/components/account-provider';
+import { SparkBrand } from '@/components/spark-brand';
 import { db, handleFirestoreError, OperationType } from '@/integrations/firebase/client';
 import { clubCatalog, clubCategories, clubCountsQuery, clubJoinSchema, clubSuggestionSchema } from '@/lib/club-data';
 import { usernameFromEmail } from '@/lib/student-rules';
@@ -226,9 +227,9 @@ function ClubsPage() {
   return (
     <div className="font-sans">
       <header className="sticky top-0 z-50 border-b bg-background/90 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-5 px-5 sm:px-6">
-          <Link to="/" className="flex items-center font-hand text-3xl text-secondary">
-            <Zap className="size-6 fill-primary text-primary" />Spark
+        <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-5 px-5 sm:px-6">
+          <Link to="/" className="flex items-center">
+            <SparkBrand />
           </Link>
           <nav className="hidden items-center gap-7 text-sm md:flex">
             <Link to="/" className="border-b-2 border-transparent pb-1 transition hover:text-accent">Home</Link>
@@ -390,7 +391,7 @@ function ClubsPage() {
 
       <footer className="bg-secondary text-secondary-foreground">
         <div className="mx-auto grid max-w-7xl gap-8 px-6 py-10 sm:grid-cols-2 lg:grid-cols-4">
-          <div><p className="flex items-center font-hand text-3xl"><Zap className="size-6 fill-primary text-primary" />Spark</p><p className="mt-2 text-sm opacity-75">Discover. Participate. Grow.<br />Your campus, your stage.</p></div>
+          <div><p className="flex items-center"><SparkBrand tone="dark" /></p><p className="mt-2 text-sm opacity-75">Discover. Participate. Grow.<br />Your campus, your stage.</p></div>
           <div className="space-y-1 text-sm"><p className="mb-2 font-semibold">Quick Links</p><Link to="/" className="block opacity-75 hover:opacity-100">Home</Link><Link to="/events" className="block opacity-75 hover:opacity-100">Events</Link><Link to="/clubs" className="block text-primary">Clubs</Link><Link to="/profile" className="block opacity-75 hover:opacity-100">Profile</Link></div>
           <div><p className="font-semibold text-sm">Find Your People</p><p className="mt-2 text-sm opacity-75">Explore campus communities, share ideas, and grow together.</p></div>
           <div><p className="font-semibold text-sm">Stay Updated</p><p className="mb-3 mt-2 text-xs opacity-75">Get the latest events, clubs and opportunities.</p><form onSubmit={(event) => event.preventDefault()} className="flex rounded-full border border-secondary-foreground/30 p-1"><input type="email" aria-label="Your email address" placeholder="Your email address" className="min-w-0 flex-1 bg-transparent px-3 text-sm outline-none" /><Button type="submit" className="h-8 rounded-full px-4 text-xs">Subscribe</Button></form></div>

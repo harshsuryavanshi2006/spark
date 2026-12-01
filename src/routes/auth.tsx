@@ -5,11 +5,12 @@ import {
   signInWithEmailAndPassword,
   signInWithPopup,
 } from 'firebase/auth';
-import { ArrowLeft, ArrowRight, Mail, Star, Sparkles, Smile, Zap, Eye, EyeOff } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Mail, Star, Sparkles, Smile, Eye, EyeOff } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { auth, googleProvider } from '@/integrations/firebase/client';
 import { authSchema } from '@/lib/student-rules';
 import { useAccount } from '@/components/account-provider';
+import { SparkBrand } from '@/components/spark-brand';
 import campus from '@/assets/campus.jpg';
 import { fieldClass } from '@/components/student-fields';
 
@@ -120,10 +121,10 @@ function AuthPage() {
       <img src={campus} alt="Students on campus" className="absolute inset-x-0 bottom-0 w-full h-80 object-cover" />
       <div className="absolute inset-x-0 bottom-0 h-80 bg-gradient-to-b from-background via-background/50 to-transparent" />
       <div className="relative mx-auto max-w-3xl px-6 pt-7 pb-72">
-        <Link to="/" className="inline-flex font-hand text-4xl items-center text-secondary">
-          <Zap className="size-8 text-primary" />Spark
+        <Link to="/" className="inline-flex items-center">
+          <SparkBrand size="lg" />
         </Link>
-        <p className="font-hand text-secondary ml-9">More Than Just Classes</p>
+        <p className="font-hand text-secondary mt-1">More Than Just Classes</p>
         <div className="relative mt-12 mb-8 sm:ml-12 animate-fade-up">
           <h1 className="font-hand text-5xl sm:text-6xl text-secondary leading-tight">
             {signup ? 'Your Story Starts' : 'Welcome Back'}

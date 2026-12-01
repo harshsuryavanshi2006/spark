@@ -4,11 +4,12 @@ import { useEffect } from "react";
 import {
   ArrowRight, Bell, Search, CalendarPlus, Users, Lightbulb, Heart, Calendar, MapPin,
   Star, Sparkles, Rocket,
-  Instagram, Youtube, Twitter, Linkedin, Zap,
+  Instagram, Youtube, Twitter, Linkedin,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAccount } from "@/components/account-provider";
 import { resolveEventImageSrc } from "@/components/event-thumbnail";
+import { SparkBrand } from "@/components/spark-brand";
 import { usernameFromEmail } from "@/lib/student-rules";
 import { clubCatalog, clubCountsQuery } from "@/lib/club-data";
 import { defaultEventsCatalog, eventsQuery } from "@/lib/events-data";
@@ -69,8 +70,8 @@ function Index() {
   return (
     <div className="font-sans">
       <header className="sticky top-0 z-50 bg-background/90 backdrop-blur border-b">
-        <div className="mx-auto max-w-7xl flex items-center justify-between px-6 h-16">
-          <a className="font-hand text-3xl text-secondary flex items-center"><Zap className="size-6 text-primary fill-primary" />Spark</a>
+        <div className="mx-auto max-w-7xl flex items-center justify-between px-6 h-18">
+          <Link to="/" className="flex items-center"><SparkBrand /></Link>
           <nav className="hidden md:flex gap-8 text-sm">
             <Link to="/" className="pb-1 border-b-2 border-primary font-semibold transition hover:text-accent">Home</Link>
             <Link to="/events" className="pb-1 border-b-2 border-transparent transition hover:text-accent">Events</Link>
@@ -184,7 +185,7 @@ function Index() {
 
       <footer className="bg-secondary text-secondary-foreground">
         <div className="mx-auto max-w-7xl px-6 py-12 grid md:grid-cols-4 gap-8">
-          <div><p className="font-hand text-3xl flex items-center"><Zap className="size-6 text-primary fill-primary" />Spark</p><p className="text-sm opacity-75 mt-2">Discover. Participate. Grow.<br />Your campus, your stage.</p></div>
+          <div><p className="flex items-center"><SparkBrand tone="dark" /></p><p className="text-sm opacity-75 mt-2">Discover. Participate. Grow.<br />Your campus, your stage.</p></div>
           <div className="text-sm space-y-1"><p className="font-semibold mb-2">Quick Links</p>
             <Link to="/" className="block opacity-75 hover:opacity-100 hover:text-primary">Home</Link>
             <Link to="/events" className="block opacity-75 hover:opacity-100 hover:text-primary">Events</Link>
